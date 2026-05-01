@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>مولد سيركلات ثريدز | Pixel Rise</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- SPLASH SCREEN -->
+<div class="splash" id="splash">
+  <div class="splash-bg"></div>
+  <div class="splash-rings">
+    <div class="spr spr1"></div>
+    <div class="spr spr2"></div>
+    <div class="spr spr3"></div>
+    <div class="spr spr4"></div>
+  </div>
+  <div class="splash-center">
+    <div class="splash-av-border">
+      <div class="splash-av-inner">
+        <img id="splashImg" src="" alt="Pixel Rise" class="splash-av-img">
+      </div>
+    </div>
+    <div class="splash-particles" id="splashParticles"></div>
+  </div>
+  <div class="splash-brand">
+    <div class="splash-logo">Pixel Rise</div>
+    <div class="splash-tagline">مولد سيركلات ثريدز</div>
+  </div>
+</div>
+
+<!-- MAIN APP -->
+<div class="app" id="app">
+
+  <!-- SCREEN 1 -->
+  <section class="screen active" id="s1">
+    <div class="s1-wrap">
+      <div class="s1-avatar-section">
+        <div class="s1-av-rings">
+          <div class="s1-ring r1"></div>
+          <div class="s1-ring r2"></div>
+          <div class="s1-ring r3"></div>
+          <div class="s1-av-circle">
+            <img class="site-avatar" src="" alt="">
+          </div>
+        </div>
+        <div class="s1-userinfo">
+          <div class="s1-name">btarq48899</div>
+          <div class="s1-role">Pixel Rise</div>
+        </div>
+      </div>
+
+      <div class="s1-divider"></div>
+
+      <div class="s1-content">
+        <p class="s1-eyebrow">مولد السيركلات الاحترافي</p>
+        <h1 class="s1-headline">صنّع<br><em>سيركلك</em></h1>
+        <p class="s1-body">أنشئ سيركلات ثريدز بأنيميشن احترافي، هالات مذهلة، وتأثيرات بصرية لا تُقاوم</p>
+
+        <div class="s1-pills">
+          <div class="pill">12 صورة</div>
+          <div class="pill">8 هالة</div>
+          <div class="pill">8 لون</div>
+          <div class="pill">6 حركة</div>
+        </div>
+
+        <button class="btn-main" onclick="goTo(2)">
+          ابدأ الآن
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="brand-bar">
+      <img class="site-avatar brand-bar-av" src="" alt="">
+      <span>@btarq48899 · Pixel Rise</span>
+    </div>
+  </section>
+
+  <!-- SCREEN 2 — UPLOAD -->
+  <section class="screen" id="s2">
+    <div class="topbar">
+      <button class="topbar-back" onclick="goTo(1)">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+      </button>
+      <div class="topbar-center">
+        <div class="topbar-title">ارفع الصور</div>
+        <div class="topbar-sub">صورة المحور والأصدقاء</div>
+      </div>
+      <div class="topbar-av"><img class="site-avatar" src="" alt=""></div>
+    </div>
+
+    <div class="progress-row">
+      <div class="pr-step done-step"><div class="pr-dot"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5"><path d="M20 6L9 17l-5-5"/></svg></div><span>رفع</span></div>
+      <div class="pr-line active-line"></div>
+      <div class="pr-step cur-step"><div class="pr-dot"><span>1</span></div><span>رفع</span></div>
+      <div class="pr-line"></div>
+      <div class="pr-step"><div class="pr-dot"><span>2</span></div><span>تخصيص</span></div>
+      <div class="pr-line"></div>
+      <div class="pr-step"><div class="pr-dot"><span>3</span></div><span>إنشاء</span></div>
+    </div>
+
+    <div class="screen-body">
+      <div class="upload-zone" id="uzCenter" onclick="document.getElementById('inputCenter').click()">
+        <input type="file" accept="image/*" id="inputCenter" style="display:none">
+        <div class="uz-icon">
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
+        </div>
+        <div class="uz-title">صورة المحور</div>
+        <div class="uz-hint">الصورة الرئيسية في المنتصف</div>
+        <div id="centerPrev" class="uz-preview"></div>
+      </div>
+
+      <div class="uz-header-row">
+        <span class="uz-lbl">صور الأصدقاء</span>
+        <span class="uz-count" id="uploadCountBadge">0 / 12</span>
+      </div>
+
+      <div class="upload-zone" id="uzOthers" onclick="document.getElementById('inputOthers').click()">
+        <input type="file" accept="image/*" multiple id="inputOthers" style="display:none">
+        <div class="uz-icon">
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        </div>
+        <div class="uz-title">صور الأصدقاء</div>
+        <div class="uz-hint">من 1 حتى 12 صورة محيطة</div>
+        <div id="othersPrev" class="uz-prev-grid"></div>
+      </div>
+    </div>
+
+    <div class="bottom-bar">
+      <button class="btn-main" id="btnNext2" onclick="goTo(3)" disabled>
+        التالي — تخصيص
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </button>
+    </div>
+  </section>
+
+  <!-- SCREEN 3 — CUSTOMIZE -->
+  <section class="screen" id="s3">
+    <div class="topbar">
+      <button class="topbar-back" onclick="goTo(2)">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+      </button>
+      <div class="topbar-center">
+        <div class="topbar-title">تخصيص السيركل</div>
+        <div class="topbar-sub">اختر الحركة والهالة واللون</div>
+      </div>
+      <div class="topbar-av"><img class="site-avatar" src="" alt=""></div>
+    </div>
+
+    <div class="progress-row">
+      <div class="pr-step done-step"><div class="pr-dot"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5"><path d="M20 6L9 17l-5-5"/></svg></div><span>رفع</span></div>
+      <div class="pr-line active-line"></div>
+      <div class="pr-step done-step"><div class="pr-dot"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5"><path d="M20 6L9 17l-5-5"/></svg></div><span>رفع</span></div>
+      <div class="pr-line active-line"></div>
+      <div class="pr-step cur-step"><div class="pr-dot"><span>2</span></div><span>تخصيص</span></div>
+      <div class="pr-line"></div>
+      <div class="pr-step"><div class="pr-dot"><span>3</span></div><span>إنشاء</span></div>
+    </div>
+
+    <div class="canvas-frame">
+      <canvas id="circleCanvas"></canvas>
+    </div>
+
+    <div class="ctrl-list">
+
+      <!-- MOTION -->
+      <div class="ctrl-item" id="motionCtrl">
+        <div class="ctrl-header" onclick="toggleDD('motion')">
+          <div class="ctrl-header-left">
+            <div class="ctrl-ico motion-ico">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 2a10 10 0 1 0 10 10"/><path d="M12 6v6l4 2"/></svg>
+            </div>
+            <div class="ctrl-info">
+              <div class="ctrl-info-label">الحركة</div>
+              <div class="ctrl-info-val" id="motionVal">مداري</div>
+            </div>
+          </div>
+          <svg class="ctrl-chev" id="motionChev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg>
+        </div>
+        <div class="ctrl-dd" id="motionDD">
+          <div class="dd-items">
+            <div class="dd-item sel" data-k="motion" data-v="orbit" onclick="pickOpt(this)"><span class="dd-em">🌀</span><div><div class="dd-name">مداري</div><div class="dd-desc">حركة دائرية سلسة وأنيقة</div></div><div class="dd-check">✓</div></div>
+            <div class="dd-item" data-k="motion" data-v="wave" onclick="pickOpt(this)"><span class="dd-em">〰️</span><div><div class="dd-name">موجي</div><div class="dd-desc">تموج ديناميكي إيقاعي</div></div><div class="dd-check">✓</div></div>
+            <div class="dd-item" data-k="motion" data-v="pulse" onclick="pickOpt(this)"><span class="dd-em">💓</span><div><div class="dd-name">نبضي</div><div class="dd-desc">نبضات متتالية مثيرة</div></div><div class="dd-check">✓</div></div>
+            <div class="dd-item" data-k="motion" data-v="spin3d" onclick="pickOpt(this)"><span class="dd-em">🎡</span><div><div class="dd-name">ثلاثي الأبعاد</div><div class="dd-desc">دوران على محور مائل</div></div><div class="dd-check">✓</div></div>
+            <div class="dd-item" data-k="motion" data-v="scatter" onclick="pickOpt(this)"><span class="dd-em">🌌</span><div><div class="dd-name">جاذبية</div><div class="dd-desc">شد وجذب فيزيائي</div></div><div class="dd-check">✓</div></div>
+            <div class="dd-item" data-k="motion" data-v="vortex" onclick="pickOpt(this)"><span class="dd-em">🌪️</span><div><div class="dd-name">دوامة</div><div class="dd-desc">حلزونية متغيرة الحجم</div></div><div class="dd-check">✓</div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- AURA -->
+      <div class="ctrl-item" id="auraCtrl">
+        <div class="ctrl-header" onclick="toggleDD('aura')">
+          <div class="ctrl-header-left">
+            <div class="ctrl-ico aura-ico">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="5"/><path d="M12 2v2M12 20v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M2 12h2M20 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+            </div>
+            <div class="ctrl-info">
+              <div class="ctrl-info-label">الهالة</div>
+              <div class="ctrl-info-val" id="auraVal">كهرباء</div>
+            </div>
+          </div>
+          <svg class="ctrl-chev" id="auraChev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg>
+        </div>
+        <div class="ctrl-dd" id="auraDD">
+          <div class="dd-items">
+            <div class="dd-item sel" data-k="aura" data-v="electric" onclick="pickOpt(this)"><span class="dd-em">⚡</span><div><div class="dd-name">كهرباء</div><div class="dd-desc">شرارات وبرق كثيف</div></div><div class="dd-check">✓</div></div>
+            <div class="dd-item" data-k="aura" data-v="fire" onclick="pickOpt(this)"><span class="dd-em">🔥</span><div><div class="dd-name">ناري</div><div class="dd-desc">ألسنة لهب متأجج</div></div><div class="dd-check">✓</div></div>
+            <div class="dd-item" data-k="aura" data-v="neon" onclick="pickOpt(this)"><span class="dd-em">💫</span><div><div class="dd-name">نيون</div><div class="dd-desc">هالات نيون متوهجة</div></div><div class="dd-check">✓</div></div>
+            <div class="dd-item" data-k="aura" data-v="plasma" onclick="pickOpt(this)"><span class="dd-em">🌩️</span><div><div class="dd-name">بلازما</div><div class="dd-desc">خيوط بلازما متشعبة</div></div><div class="dd-check">✓</div></div>
+            <div class="dd-item" data-k="aura" data-v="water" onclick="pickOpt(this)"><span class="dd-em">💧</span><div><div class="dd-name">مائي</div><div class="dd-desc">موجات مائية متموجة</div></div><div class="dd-check">✓</div></div>
+            <div class="dd-item" data-k="aura" data-v="cosmic" onclick="pickOpt(this)"><span class="dd-em">✨</span><div><div class="dd-name">كوني</div><div class="dd-desc">نجوم ومجرات</div></div><div class="dd-check">✓</div></div>
+            <div class="dd-item" data-k="aura" data-v="aurora" onclick="pickOpt(this)"><span class="dd-em">🌈</span><div><div class="dd-name">أورورا</div><div class="dd-desc">شفق قطبي ملوّن</div></div><div class="dd-check">✓</div></div>
+            <div class="dd-item" data-k="aura" data-v="lightning" onclick="pickOpt(this)"><span class="dd-em">⚡</span><div><div class="dd-name">صاعقة</div><div class="dd-desc">صواعق متفرعة عملاقة</div></div><div class="dd-check">✓</div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- COLOR -->
+      <div class="ctrl-item" id="colorCtrl">
+        <div class="ctrl-header" onclick="toggleDD('color')">
+          <div class="ctrl-header-left">
+            <div class="ctrl-ico color-ico" id="colorDotIco" style="background:#1fb8cd;box-shadow:0 0 16px rgba(31,184,205,0.8);border-radius:50%;"></div>
+            <div class="ctrl-info">
+              <div class="ctrl-info-label">اللون</div>
+              <div class="ctrl-info-val" id="colorVal">سماوي</div>
+            </div>
+          </div>
+          <svg class="ctrl-chev" id="colorChev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg>
+        </div>
+        <div class="ctrl-dd" id="colorDD">
+          <div class="color-grid">
+            <div class="cg-item sel" data-k="color" data-v="cyan" onclick="pickOpt(this)"><div class="cg-dot" style="background:#1fb8cd;box-shadow:0 0 14px rgba(31,184,205,0.9)"></div><span>سماوي</span></div>
+            <div class="cg-item" data-k="color" data-v="blue" onclick="pickOpt(this)"><div class="cg-dot" style="background:#2277ff;box-shadow:0 0 14px rgba(34,119,255,0.9)"></div><span>أزرق</span></div>
+            <div class="cg-item" data-k="color" data-v="purple" onclick="pickOpt(this)"><div class="cg-dot" style="background:#a044ff;box-shadow:0 0 14px rgba(160,68,255,0.9)"></div><span>بنفسجي</span></div>
+            <div class="cg-item" data-k="color" data-v="gold" onclick="pickOpt(this)"><div class="cg-dot" style="background:#f0a800;box-shadow:0 0 14px rgba(240,168,0,0.9)"></div><span>ذهبي</span></div>
+            <div class="cg-item" data-k="color" data-v="red" onclick="pickOpt(this)"><div class="cg-dot" style="background:#ff3344;box-shadow:0 0 14px rgba(255,51,68,0.9)"></div><span>أحمر</span></div>
+            <div class="cg-item" data-k="color" data-v="green" onclick="pickOpt(this)"><div class="cg-dot" style="background:#00dd77;box-shadow:0 0 14px rgba(0,221,119,0.9)"></div><span>أخضر</span></div>
+            <div class="cg-item" data-k="color" data-v="rose" onclick="pickOpt(this)"><div class="cg-dot" style="background:#ff6b9d;box-shadow:0 0 14px rgba(255,107,157,0.9)"></div><span>وردي</span></div>
+            <div class="cg-item" data-k="color" data-v="orange" onclick="pickOpt(this)"><div class="cg-dot" style="background:#ff7b2e;box-shadow:0 0 14px rgba(255,123,46,0.9)"></div><span>برتقالي</span></div>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- end ctrl-list -->
+
+    <div class="bottom-bar">
+      <button class="btn-main" onclick="goTo(4)">
+        أنشئ السيركل ✨
+      </button>
+    </div>
+  </section>
+
+  <!-- SCREEN 4 — FINAL -->
+  <section class="screen" id="s4">
+    <div class="topbar">
+      <button class="topbar-back" onclick="goTo(3)">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+      </button>
+      <div class="topbar-center">
+        <div class="topbar-title">🎉 السيركل جاهز</div>
+        <div class="topbar-sub">حمّل وانشره الآن</div>
+      </div>
+      <div class="topbar-av"><img class="site-avatar" src="" alt=""></div>
+    </div>
+
+    <div class="progress-row">
+      <div class="pr-step done-step"><div class="pr-dot"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5"><path d="M20 6L9 17l-5-5"/></svg></div><span>رفع</span></div>
+      <div class="pr-line active-line"></div>
+      <div class="pr-step done-step"><div class="pr-dot"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5"><path d="M20 6L9 17l-5-5"/></svg></div><span>تخصيص</span></div>
+      <div class="pr-line active-line"></div>
+      <div class="pr-step done-step"><div class="pr-dot"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5"><path d="M20 6L9 17l-5-5"/></svg></div><span>إنشاء</span></div>
+    </div>
+
+    <div class="final-stage">
+      <div class="final-glow-ring">
+        <canvas id="finalCanvas"></canvas>
+      </div>
+    </div>
+
+    <div class="final-btns">
+      <button class="btn-dl" onclick="downloadCircle()">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        تحميل الصورة
+      </button>
+      <button class="btn-new" onclick="goTo(1)">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+        سيركل جديد
+      </button>
+    </div>
+
+    <div class="brand-bar">
+      <img class="site-avatar brand-bar-av" src="" alt="">
+      <span>@btarq48899 · Pixel Rise</span>
+    </div>
+  </section>
+
+</div><!-- end #app -->
+
+<script src="avatar.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
